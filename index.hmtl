@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Países pelo Mundo - Por Helen</title>
+    
+    <style>
+        body {
+            text-align: center;
+            background-color: #f4f7f6;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            background-color: #1d3557; 
+            color: #ffffff;           
+            text-align: center;       
+            padding: 20px;         
+        }
+        main {
+            background-color: #ffffff;
+            color: #1d3557;          
+            max-width: 800px;      
+            margin: 20px auto;            
+            padding: 20px;          
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+        p {
+            font-weight: bold;
+        }
+        .card-pais {
+            margin-top: 20px;
+        }
+        button {
+            background-color: #e63946;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #ba181b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Explorando Países pelo Mundo</h1>
+        <p>Descubra culturas, capitais e curiosidades do nosso planeta</p>
+    </header>
+
+    <main>
+        <div class="card-pais">
+            <img id="foto-pais" src="" alt="Bandeira do País">
+            <h2 id="nome-pais"></h2>
+            <p id="detalhes-pais"></p>
+            <p>Por: Helen</p>
+        </div>
+    </main> 
+
+    <div>
+        <button id="btn-curtir">Curtir: <span>0</span></button>
+        <button id="btn-favoritar">Favoritar: <span>0</span></button>
+        <button id="btn-compartilhar">Compartilhar: <span>0</span></button>
+    </div>
+
+    <script>
+        // 1. Definição do Objeto em JavaScript para exibição dos dados
+        const paisInfo = {
+            nome: "Japão",
+            capital: "Tóquio",
+            continente: "Ásia",
+            populacao: "125 milhões",
+            imagem: "https://flagcdn.com/w320/jp.png",
+            descricao: "O Japão é uma nação que une tradições milenares a tecnologias futuristas. Famoso por sua culinária, templos históricos e paisagens deslumbrantes como o Monte Fuji."
+        };
+
+        // 2. Preenchimento dinâmico do HTML usando as propriedades do objeto
+        document.getElementById("nome-pais").textContent = `${paisInfo.nome} - ${paisInfo.capital}`;
+        document.getElementById("detalhes-pais").textContent = `${paisInfo.descricao} (Continente: ${paisInfo.continente} | População: ${paisInfo.populacao})`;
+        document.getElementById("foto-pais").src = paisInfo.imagem;
+        document.getElementById("foto-pais").alt = `Bandeira do ${paisInfo.nome}`;
+
+        // 3. Gerenciamento de eventos dos botões de interações
+        const botoes = document.querySelectorAll("button");
+
+        botoes.forEach(function (botao) {
+            botao.addEventListener("click", function () {
+                console.log(`Botão clicado para o país: ${paisInfo.nome}`);
+                let texto = botao.querySelector("span");
+                texto.textContent++;
+            });
+        });
+    </script>
+</body>
+</html>
